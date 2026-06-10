@@ -134,8 +134,25 @@ namespace ArcadeCabinetUI.Services
             }
         }
 
+        private static string cacheFolderOverride;
+
+        internal static void SetCacheFolderForTesting(string folder)
+        {
+            cacheFolderOverride = folder;
+        }
+
+        internal static void ResetCacheFolderForTesting()
+        {
+            cacheFolderOverride = null;
+        }
+
         public static string GetCacheFolder()
         {
+            if (!string.IsNullOrEmpty(cacheFolderOverride))
+            {
+                return cacheFolderOverride;
+            }
+
             return Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 "ArcadeCabinetUI");

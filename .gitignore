@@ -21,3 +21,6 @@ Desktop.ini
 *.log
 *.tmp
 *~
+
+# NuGet (restored by test.bat on first run)
+packages/
