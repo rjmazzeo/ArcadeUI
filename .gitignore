@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / MSBuild
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vscode/
+*.rsuser
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+*~

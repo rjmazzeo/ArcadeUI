@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ArcadeCabinetUI</RootNamespace>
+    <AssemblyName>ArcadeCabinetUI</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <ApplicationIcon></ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="AppApplicationContext.cs" />
+    <Compile Include="AttractModeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CabinetBrowseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\ArcadeGameListControl.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ArtworkDisplayForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Models\RecommendedGames.cs" />
+    <Compile Include="Models\BrowseListMode.cs" />
+    <Compile Include="Models\GameInfo.cs" />
+    <Compile Include="KeyboardSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Models\InputAction.cs" />
+    <Compile Include="Settings\KeyboardBindings.cs" />
+    <Compile Include="Models\ArtworkType.cs" />
+    <Compile Include="Models\MonitorAssignment.cs" />
+    <Compile Include="Settings\AppSettings.cs" />
+    <Compile Include="Services\GameCacheService.cs" />
+    <Compile Include="Services\GameListService.cs" />
+    <Compile Include="Services\ArtworkService.cs" />
+    <Compile Include="Services\MameLauncher.cs" />
+    <Compile Include="Services\ArtworkMonitorManager.cs" />
+    <Compile Include="Services\DisplayResolutionService.cs" />
+    <Compile Include="Services\AppController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
