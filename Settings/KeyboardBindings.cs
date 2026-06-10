@@ -220,7 +220,6 @@ namespace ArcadeCabinetUI.Settings
                 case InputAction.BrowseFirst: return "Browse: First Game";
                 case InputAction.BrowseLast: return "Browse: Last Game";
                 case InputAction.BrowseLaunchGame: return "Browse: Launch Game";
-                case InputAction.BrowseOpenSettings: return "Browse: Open Settings";
                 case InputAction.BrowseAddFavorite: return "Browse: Add Favorite";
                 case InputAction.BrowseRemoveFavorite: return "Browse: Remove Favorite";
                 case InputAction.BrowseListNext: return "Browse: Next List";
@@ -305,7 +304,6 @@ namespace ArcadeCabinetUI.Settings
             SetDefault(map, InputAction.BrowseFirst, Keys.Home);
             SetDefault(map, InputAction.BrowseLast, Keys.End);
             SetDefault(map, InputAction.BrowseLaunchGame, Keys.Enter, Keys.D1, Keys.NumPad1);
-            SetDefault(map, InputAction.BrowseOpenSettings, Keys.D2, Keys.NumPad2);
             SetDefault(map, InputAction.BrowseAddFavorite, Keys.A);
             SetDefault(map, InputAction.BrowseRemoveFavorite, Keys.S);
             SetDefault(map, InputAction.BrowseListNext, Keys.Tab, Keys.D3, Keys.NumPad3);
@@ -336,7 +334,6 @@ namespace ArcadeCabinetUI.Settings
             {
                 InputAction.BrowseReturnToAttract,
                 InputAction.BrowseLaunchGame,
-                InputAction.BrowseOpenSettings,
                 InputAction.BrowseOpenClassicEditor,
                 InputAction.BrowseAddFavorite,
                 InputAction.BrowseRemoveFavorite,

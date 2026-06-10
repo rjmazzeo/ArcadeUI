@@ -75,6 +75,7 @@ echo Building ArcadeCabinetUI.Tests.dll...
   "%ROOT%Tests\KeyboardBindingsTests.cs" ^
   "%ROOT%Tests\AppSettingsTests.cs" ^
   "%ROOT%Tests\GameListServiceTests.cs" ^
+  "%ROOT%Tests\ArcadeGameListControlTests.cs" ^
   "%ROOT%Tests\Properties\AssemblyInfo.cs"
 if errorlevel 1 goto :failed
 

@@ -11,7 +11,6 @@ namespace ArcadeCabinetUI.Models
         BrowseFirst,
         BrowseLast,
         BrowseLaunchGame,
-        BrowseOpenSettings,
         BrowseAddFavorite,
         BrowseRemoveFavorite,
         BrowseListNext,

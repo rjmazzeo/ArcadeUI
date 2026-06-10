@@ -19,6 +19,7 @@ namespace ArcadeCabinetUI
         private readonly Panel artworkPanel;
         private readonly PictureBox artworkBox;
         private readonly FooterPanel footerPanel;
+        private readonly LetterJumpIndicator letterIndicator;
         private readonly Timer idleTimer;
         private readonly BackgroundWorker loadWorker;
 
@@ -70,6 +71,9 @@ namespace ArcadeCabinetUI
             footerPanel.Height = 44;
             footerPanel.SetMessage(BuildFooterHint());
 
+            letterIndicator = new LetterJumpIndicator();
+            letterIndicator.Visible = false;
+
             idleTimer = new Timer();
             idleTimer.Interval = 1000;
             idleTimer.Tick += IdleTimer_Tick;
@@ -81,7 +85,9 @@ namespace ArcadeCabinetUI
             Controls.Add(artworkPanel);
             Controls.Add(gameList);
             Controls.Add(footerPanel);
+            Controls.Add(letterIndicator);
 
+            Resize += CabinetBrowseForm_Resize;
             Shown += CabinetBrowseForm_Shown;
             FormClosing += CabinetBrowseForm_FormClosing;
             KeyDown += CabinetBrowseForm_KeyDown;
@@ -115,7 +121,7 @@ namespace ArcadeCabinetUI
 
             if (string.IsNullOrEmpty(Settings.MameExePath))
             {
-                footerPanel.SetMessage("MAME is not configured. Press 2 for Settings.");
+                footerPanel.SetMessage("MAME is not configured. Press F2 for Classic editor, then open Settings.");
                 return;
             }
 
@@ -128,6 +134,7 @@ namespace ArcadeCabinetUI
         private void CabinetBrowseForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             idleTimer.Stop();
+            letterIndicator.StopTimer();
             controller.GameRunningChanged -= Controller_GameRunningChanged;
             SetPreviewImage(null);
             controller.MonitorManager.ClearArtwork();
@@ -178,7 +185,7 @@ namespace ArcadeCabinetUI
             {
                 gameList.SetGames(new List<GameInfo>());
                 footerPanel.SetMessage(controller.IsGameCacheAvailable
-                    ? "Game cache is out of date. Press 2 Settings or F2 Classic, then Rebuild."
+                    ? "Game cache is out of date. Press F2 for Classic editor, then Rebuild."
                     : "No game cache yet. Open Classic editor (F2) and use Rebuild.");
                 return;
             }
@@ -304,6 +311,24 @@ namespace ArcadeCabinetUI
             g.DrawString(text, font, brush, x, y);
         }
 
+        private void CabinetBrowseForm_Resize(object sender, EventArgs e)
+        {
+            if (letterIndicator.Visible)
+            {
+                letterIndicator.UpdateLayout(ClientSize);
+            }
+        }
+
+        private void ShowPageLetterIndicator()
+        {
+            if (gameList.SelectedGame == null)
+            {
+                return;
+            }
+
+            letterIndicator.ShowLetter(gameList.GetSelectedSortLetter(), ClientSize);
+        }
+
         private void CabinetBrowseForm_KeyDown(object sender, KeyEventArgs e)
         {
             ResetIdleTimer();
@@ -331,9 +356,6 @@ namespace ArcadeCabinetUI
                 case InputAction.BrowseLaunchGame:
                     LaunchSelectedGame(this, EventArgs.Empty);
                     return true;
-                case InputAction.BrowseOpenSettings:
-                    OpenSettings();
-                    return true;
                 case InputAction.BrowseNavigateUp:
                     gameList.MoveSelection(-1);
                     return true;
@@ -348,9 +370,11 @@ namespace ArcadeCabinetUI
                     return true;
                 case InputAction.BrowsePageUp:
                     gameList.MovePage(-1);
+                    ShowPageLetterIndicator();
                     return true;
                 case InputAction.BrowsePageDown:
                     gameList.MovePage(1);
+                    ShowPageLetterIndicator();
                     return true;
                 case InputAction.BrowseFirst:
                     gameList.MoveToFirst();
@@ -435,18 +459,6 @@ namespace ArcadeCabinetUI
             }
         }
 
-        private void OpenSettings()
-        {
-            using (SettingsForm form = new SettingsForm(Settings))
-            {
-                if (form.ShowDialog(this) == DialogResult.OK)
-                {
-                    controller.ReloadSettings();
-                    RefreshGameList();
-                }
-            }
-        }
-
         private void OpenClassicBrowser()
         {
             idleTimer.Stop();
@@ -503,6 +515,93 @@ namespace ArcadeCabinetUI
 
             previewImage = image;
             artworkBox.Image = previewImage;
+        }
+
+        private sealed class LetterJumpIndicator : Panel
+        {
+            private const int HideDelayMs = 1000;
+            private char letter;
+            private readonly Timer hideTimer;
+
+            public LetterJumpIndicator()
+            {
+                hideTimer = new Timer();
+                hideTimer.Interval = HideDelayMs;
+                hideTimer.Tick += HideTimer_Tick;
+
+                DoubleBuffered = true;
+                TabStop = false;
+                Visible = false;
+            }
+
+            public void ShowLetter(char value, Size formClientSize)
+            {
+                letter = value;
+                UpdateLayout(formClientSize);
+                Visible = true;
+                BringToFront();
+                Invalidate();
+
+                hideTimer.Stop();
+                hideTimer.Start();
+            }
+
+            public void UpdateLayout(Size formClientSize)
+            {
+                int width = Math.Max(80, (int)(formClientSize.Width * 0.25f));
+                int height = Math.Max(80, (int)(formClientSize.Height * 0.25f));
+                Size = new Size(width, height);
+                Location = new Point(
+                    (formClientSize.Width - width) / 2,
+                    (formClientSize.Height - height) / 2);
+            }
+
+            public void StopTimer()
+            {
+                hideTimer.Stop();
+            }
+
+            private void HideTimer_Tick(object sender, EventArgs e)
+            {
+                hideTimer.Stop();
+                Visible = false;
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                Graphics g = e.Graphics;
+                Rectangle bounds = ClientRectangle;
+
+                using (LinearGradientBrush background = new LinearGradientBrush(
+                    bounds,
+                    Color.FromArgb(245, 18, 16, 28),
+                    Color.FromArgb(245, 8, 8, 14),
+                    LinearGradientMode.Vertical))
+                {
+                    g.FillRectangle(background, bounds);
+                }
+
+                using (Pen outer = new Pen(Color.FromArgb(240, 255, 190, 70), 4f))
+                using (Pen inner = new Pen(Color.FromArgb(100, 255, 255, 255)))
+                {
+                    g.DrawRectangle(outer, 2, 2, bounds.Width - 5, bounds.Height - 5);
+                    Rectangle inset = bounds;
+                    inset.Inflate(-10, -10);
+                    g.DrawRectangle(inner, inset.X, inset.Y, inset.Width - 1, inset.Height - 1);
+                }
+
+                string text = letter.ToString();
+                float fontSize = bounds.Height * 0.62f;
+                using (Font font = new Font("Tahoma", fontSize, FontStyle.Bold, GraphicsUnit.Pixel))
+                using (Brush textBrush = new SolidBrush(Color.FromArgb(255, 255, 210, 90)))
+                {
+                    SizeF textSize = g.MeasureString(text, font);
+                    float x = (bounds.Width - textSize.Width) / 2f;
+                    float y = (bounds.Height - textSize.Height) / 2f;
+                    g.DrawString(text, font, textBrush, x, y);
+                }
+            }
         }
 
         private sealed class FooterPanel : Panel

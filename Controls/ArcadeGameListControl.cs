@@ -184,6 +184,17 @@ namespace ArcadeCabinetUI.Controls
             SetSelectedIndex(games.Count - 1, true);
         }
 
+        public char GetSelectedSortLetter()
+        {
+            GameInfo game = SelectedGame;
+            if (game == null)
+            {
+                return '#';
+            }
+
+            return GetSortLetter(game);
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;

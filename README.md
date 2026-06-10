@@ -18,9 +18,9 @@ Output: `bin\Release\ArcadeCabinetUI.exe`
 
 ## First run
 
-1. Launch the app and open **Settings** (default key: `2`).
-2. Set the MAME executable, ROM path, and artwork root.
-3. Open the **Classic editor** (`F2`) and click **Rebuild** to scan MAME and build the game lists.
+1. Launch the app and press `F2` to open the **Classic editor**.
+2. Open **Settings** from the toolbar or menu and set the MAME executable, ROM path, and artwork root.
+3. Click **Rebuild** to scan MAME and build the game lists.
 
 Settings and cached lists live in:
 

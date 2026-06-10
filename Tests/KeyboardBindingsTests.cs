@@ -19,7 +19,7 @@ namespace ArcadeCabinetUI.Tests
             KeyEventArgs keyEvent = new KeyEventArgs(Keys.Enter);
 
             Assert.IsTrue(bindings.Matches(InputAction.BrowseLaunchGame, keyEvent));
-            Assert.IsFalse(bindings.Matches(InputAction.BrowseOpenSettings, keyEvent));
+            Assert.IsFalse(bindings.Matches(InputAction.BrowseOpenClassicEditor, keyEvent));
         }
 
         [Test]
